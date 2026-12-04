@@ -240,18 +240,51 @@ class GameView:
         la droite)."""
         if car.player_id not in self.car_sprites:
             sprite = pygame.Surface((CAR_LENGTH, CAR_WIDTH), pygame.SRCALPHA)
-            pygame.draw.rect(sprite, car.color, sprite.get_rect(),
-                             border_radius=6)
-            windshield = pygame.Rect(int(CAR_LENGTH * 0.55), 4,
-                                     int(CAR_LENGTH * 0.22), CAR_WIDTH - 8)
-            pygame.draw.rect(sprite, (200, 225, 255), windshield,
-                             border_radius=3)
-            for y in (3, CAR_WIDTH - 7):
-                pygame.draw.rect(sprite, (255, 240, 150),
-                                 (CAR_LENGTH - 6, y, 5, 4))
-            self.car_sprites[car.player_id] = sprite
-        return self.car_sprites[car.player_id]
+            if car.player_id == 1:
+                "personalisation du design de la voiture"
+  # --- JOUEUR 1 : Voiture1
+                # 4 pneus noirs (en haut et en bas)
+                for wx, wy in [(7, 0), (CAR_LENGTH - 17, 0),
+                               (7, CAR_WIDTH - 4), (CAR_LENGTH - 17, CAR_WIDTH - 4)]:
+                    pygame.draw.rect(sprite, (20, 20, 20), (wx, wy, 10, 4), border_radius=2)
 
+                # Carrosserie
+                pygame.draw.rect(sprite, car.color, (2, 3, CAR_LENGTH - 4, CAR_WIDTH - 6), border_radius=8)
+
+                # Bande centrale blanche horizontale
+                pygame.draw.rect(sprite, (245, 245, 245), (2, CAR_WIDTH // 2 - 2, CAR_LENGTH - 4, 4))
+
+                # Pare-brise avant (à droite) et lunette arrière (à gauche)
+                pygame.draw.rect(sprite, (40, 55, 75), (int(CAR_LENGTH * 0.56), 6, 10, CAR_WIDTH - 12), border_radius=3)
+                pygame.draw.rect(sprite, (40, 55, 75), (10, 7, 7, CAR_WIDTH - 14), border_radius=2)
+
+                # Phares avant (à droite)
+                for y in (6, CAR_WIDTH - 8):
+                    pygame.draw.circle(sprite, (255, 245, 130), (CAR_LENGTH - 4, y), 2)
+
+            else:
+                # --- JOUEUR 2 : voiture2
+               # 4 pneus noirs (en haut et en bas)
+                for wx, wy in [(7, 0), (CAR_LENGTH - 17, 0),
+                                              (7, CAR_WIDTH - 4), (CAR_LENGTH - 17, CAR_WIDTH - 4)]:
+                    pygame.draw.rect(sprite, (20, 20, 20), (wx, wy, 10, 4), border_radius=2)
+               
+                               # Carrosserie
+                    pygame.draw.rect(sprite, car.color, (2, 3, CAR_LENGTH - 4, CAR_WIDTH - 6), border_radius=8)
+               
+                               # Bande centrale blanche horizontale
+                    pygame.draw.rect(sprite, (245, 245, 245), (2, CAR_WIDTH // 2 - 2, CAR_LENGTH - 4, 4))
+               
+                               # Pare-brise avant (à droite) et lunette arrière (à gauche)
+                    pygame.draw.rect(sprite, (40, 55, 75), (int(CAR_LENGTH * 0.56), 6, 10, CAR_WIDTH - 12), border_radius=3)
+                    pygame.draw.rect(sprite, (40, 55, 75), (10, 7, 7, CAR_WIDTH - 14), border_radius=2)
+               
+                               # Phares avant (à droite)
+                for y in (6, CAR_WIDTH - 8):
+                     pygame.draw.circle(sprite, (255, 245, 130), (CAR_LENGTH - 4, y), 2)
+
+            self.car_sprites[car.player_id] = sprite
+        return self.car_sprites[car.player_id]  
     def _draw_car(self, car: Car) -> None:
         """Dessine une voiture tournée selon son orientation, avec ses
         effets."""
