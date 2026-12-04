@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Blocs posés sur les cases : départ, point de passage, arrivée, boost."""
 class Block:
     """Bloc générique posé sur une case du circuit.

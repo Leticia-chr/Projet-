@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Circuit : grille de cases construite à partir d'une description
 textuelle."""
 from __future__ import annotations

@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """RaceCoordinator : état de la course (tours, points de passage,
 vainqueur)."""
 from dataclasses import dataclass, field
