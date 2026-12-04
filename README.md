@@ -51,7 +51,7 @@ Le projet commun s’appuie sur le travail réalisé par Leticia. Imad et Mayssa
 
 | Membre | Contributions |
 |---|---|
-| Leticia | Développement du code de départ, notamment des fonctionnalités du dossier `model/` (circuits, terrains, etc.) ; création du dépôt GitHub et première version du README. |
+| Leticia | Développement du code de départ, notamment des fonctionnalités du dossier `model/` (circuits, terrains, etc.) ;  ainsi que `tests/test_model.py`; création du dépôt GitHub et première version du README. |
 | Imad | Modifications de l’affichage et du design des voitures dans `view/game_view.py`, ainsi que des constantes dans `constants.py`. |
 | Mayssa | Ajout de `main.py`, des fichiers du contrôleur (`controller/`) et de `tests/test_model.py` ; création de `requirements.txt` et de `.gitignore` ; ajout du compte à rebours avant le départ et des modifications nécessaires dans les fichiers concernés ; complétion du README commencé par Leticia. |
 
