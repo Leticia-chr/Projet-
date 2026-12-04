@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Terrains du circuit : chacun fixe l'adhérence, la traction et le
 frottement."""
 

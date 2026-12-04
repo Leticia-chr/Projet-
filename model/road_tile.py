@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Case du circuit : un terrain et, éventuellement, un bloc."""
 from __future__ import annotations
 from constants import TILE_SIZE

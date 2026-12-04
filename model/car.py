@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Voiture : état et dynamique (accélération, braquage, adhérence, dérapage).
 
 Ce module est celui qui gère la physique des voitures : c'est donc ici que
