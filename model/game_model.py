@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 """Modèle principal : état du jeu, circuit courant, voitures et course."""
 from constants import CAR_RADIUS, WALL_BOUNCE, GameState, PLAYER_COLORS
 from model.car import Car
@@ -20,6 +21,7 @@ class GameModel:
 
     def __init__(self):
         self.state: str = GameState.MENU
+        self.countdown_remaining: float = 0.0
         self.circuit_definitions = CIRCUIT_DEFINITIONS
         self.selected_index = 0
         self.circuit: Circuit | None = None
@@ -59,12 +61,32 @@ class GameModel:
                                  PLAYER_COLORS[player_id]))
 
     def update(self, dt: float) -> None:
-        """Avance la course de `dt` secondes (appelée une fois par frame)."""
+        """Met à jour le compte à rebours ou la course selon l'état du jeu."""
+
+        # On retire le temps écoulé depuis la dernière image
+        if self.state == GameState.COUNTDOWN:
+            self.countdown_remaining -= dt
+
+            # On passe à l'état de course quand le temps est écoulé
+            if self.countdown_remaining <= 0:
+                self.countdown_remaining = 0.0
+                self.state = GameState.RACING
+
+            # On ne déplace pas les voitures durant cette image
+            return
+
+        # En dehors d'une course, il n'y a pas de voitures à mettre à jour
         if self.state != GameState.RACING or self.circuit is None:
             return
+
+        # Le chronomètre et les voitures n'avancent qu'après le compte
+        # à rebours
         self.race.advance_time(dt)
+
         for car in self.cars:
             self._update_car(car, dt)
+
+        # Dès qu'un joueur a gagné, la course s'arrête
         if self.race.winner is not None:
             self.state = GameState.FINISHED
 

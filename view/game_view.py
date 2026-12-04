@@ -80,6 +80,8 @@ class GameView:
             self._draw_help()
         elif model.state == GameState.CIRCUIT_SELECT:
             self._draw_circuit_select(model)
+        elif model.state == GameState.COUNTDOWN:
+            self._draw_countdown(model)
         elif model.state == GameState.RACING:
             self._draw_racing(model)
         elif model.state == GameState.FINISHED:
@@ -201,6 +203,29 @@ class GameView:
             self._draw_car(car)
         self._draw_hud(model)
 
+    def _draw_countdown(self, model: GameModel) -> None:
+        """Affiche le circuit assombri et le chiffre du compte à rebours."""
+
+        # Le circuit et les voitures restent visibles en arrière-plan
+        self._draw_racing(model)
+
+        # Le voile assombrit l'image pour rendre le chiffre plus lisible
+        self.screen.blit(self.dim_layer, (0, 0))
+        # math.ceil arrondit vers le haut : 2,8 secondes affichent 3
+        seconds = max(1, math.ceil(model.countdown_remaining))
+
+        center_x = WINDOW_WIDTH // 2
+        center_y = WINDOW_HEIGHT // 2
+
+        self._draw_text(
+            "Départ dans", self.font, COLOR_TEXT,
+            center=(center_x, center_y - 45)
+        )
+        self._draw_text(
+            str(seconds), self.title_font, COLOR_ACCENT,
+            center=(center_x, center_y + 25)
+        )
+
     def _build_track_surface(self, circuit: Circuit) -> pygame.Surface:
         """Dessine toutes les cases du circuit sur une image réutilisable."""
         surface = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -284,7 +309,8 @@ class GameView:
                      pygame.draw.circle(sprite, (255, 245, 130), (CAR_LENGTH - 4, y), 2)
 
             self.car_sprites[car.player_id] = sprite
-        return self.car_sprites[car.player_id]  
+        return self.car_sprites[car.player_id]             
+
     def _draw_car(self, car: Car) -> None:
         """Dessine une voiture tournée selon son orientation, avec ses
         effets."""

@@ -7,6 +7,8 @@ FPS = 60
 # Durée maximale (en secondes) d'une frame pour la physique : évite les
 # "sauts" si l'ordinateur ralentit un instant.
 MAX_FRAME_TIME = 0.05
+# Durée du compte à rebours avant le départ (en secondes).
+COUNTDOWN_DURATION = 3.0
 
 TILE_SIZE = 64
 GRID_COLS = 16
@@ -23,9 +25,10 @@ WALL_BOUNCE = 0.3
 
 class GameState:
     """États de l'automate qui décrit l'écran courant du jeu."""
-
+    
     MENU = "menu"
     CIRCUIT_SELECT = "circuit_select"
+    COUNTDOWN = "countdown"
     HELP = "help"
     RACING = "racing"
     FINISHED = "finished"
